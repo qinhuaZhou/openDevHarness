@@ -1,5 +1,7 @@
 from io import BytesIO
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import sys
 import unittest
@@ -10,6 +12,21 @@ from harness.scratch import demo_directory
 
 
 class Package(unittest.TestCase):
+    def test_documentation_links_in_archive(self):
+        with zipfile.ZipFile(BytesIO(bundle.bundle(bundle.ROOT))) as package:
+            names = set(package.namelist())
+            self.assertTrue({"README.md", "README.zh-CN.md", "docs/README.md"} <= names)
+            self.assertFalse(any(name.lower().endswith((".cmd", ".ps1")) for name in names))
+            for name in names:
+                if not name.endswith(".md") or name.startswith("example/"):
+                    continue
+                source = package.read(name).decode("utf8")
+                for link in re.findall(r"\]\(([^)]+)\)", source):
+                    if link.startswith(("https://", "http://", "#")):
+                        continue
+                    path = posixpath.join(posixpath.dirname(name), link.split("#")[0])
+                    self.assertIn(posixpath.normpath(path), names, f"{name} links to {link}")
+
     def test_source_inventory(self):
         for folder in ("harness", "tests"):
             for path in (bundle.ROOT / folder).glob("*.py"):

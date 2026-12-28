@@ -1,6 +1,8 @@
 # 运行环境与依赖清单
 
-仓库根目录的 [LICENSE](../LICENSE) 包含 Apache License 2.0 文本。以下为源码和调用入口盘点，未对第三方软件的再分发许可作法律结论。
+[English](../en/dependencies.md) · [中文指南](../../README.zh-CN.md)
+
+仓库根目录的 [LICENSE](../../LICENSE) 包含 Apache License 2.0 文本。以下为源码和调用入口盘点，未对第三方软件的再分发许可作法律结论。
 
 | 用途 | 工具与运行条件 | 可离线验证的范围 |
 |---|---|---|

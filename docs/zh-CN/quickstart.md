@@ -1,5 +1,7 @@
 # OpenDevHarness 本地上手
 
+[中文指南](../../README.zh-CN.md) · [English](../en/quickstart.md)
+
 在可信源码目录使用 Python 3.11 或更高版本。只需标准库即可运行第一部分。在 Windows 可将 python 替换为 py -3。
 
 ## 跟踪一次修复
@@ -31,8 +33,8 @@ python -m harness.benchmark
 python -m unittest -q
 ~~~
 
-表单脚本测试需要 Node.js，使用模拟 DOM 和真实回环 HTTP。交付演练需要 Git，核对成果包摘要、健康状态和 SQLite 并发结果。内置三任务演练使用固定样例。全量测试包含 Git 和 OpenSSL 集成。详见[环境清单](DEPENDENCIES.md)。
+表单脚本测试需要 Node.js，使用模拟 DOM 和真实回环 HTTP。交付演练需要 Git，核对成果包摘要、健康状态和 SQLite 并发结果。内置三任务演练使用固定样例。全量测试包含 Git 和 OpenSSL 集成。详见[环境清单](dependencies.md)。
 
 ## 外部服务
 
-使用 python -m harness doctor 和 python -m harness.live 检查依赖。预检不上传代码。实际模型调用、外部扫描和提交需要项目授权及服务配置。请先阅读 [README](../README.md) 的隔离和凭证要求。不要把用户数据、密钥或运行目录放进公开仓库。
+使用 python -m harness doctor 和 python -m harness.live 检查依赖。预检不上传代码。实际模型调用、外部扫描和提交需要项目授权及服务配置。请先阅读 [README](../../README.zh-CN.md) 的隔离和凭证要求。不要把用户数据、密钥或运行目录放进公开仓库。

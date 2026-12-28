@@ -13,8 +13,10 @@ project_mr prototype quality receive rehearsal review_page runtime scanners scra
 TESTS = """adapters audit benchmark bundle claude console delivery flow gate generated knowledge live mr prd
 pair preflight project project_gate prototype quality receive rehearsal review_page signer state environment trace""".split()
 FILES = frozenset([
-    "README.md", "LICENSE", ".gitignore", ".gitlab-ci.yml", "__main__.py", "demo.cmd",
-    "docs/QUICKSTART.zh-CN.md", "docs/QUICKSTART.en.md", "docs/DEPENDENCIES.md",
+    "README.md", "README.zh-CN.md", "CONTRIBUTING.md", "CHANGELOG.md",
+    "LICENSE", ".gitignore", ".gitlab-ci.yml", "__main__.py", "docs/README.md",
+    *(f"docs/{lang}/{guide}.md" for lang in ("en", "zh-CN")
+      for guide in ("quickstart", "architecture", "configuration", "deployment", "dependencies")),
     "harness/console.html", "harness/review.html", "harness/registration.cjs", "tests/__init__.py",
     "example/prototype.json", "example/registration.md", "example/registration.html",
     *("harness/" + name + ".py" for name in MODULES),
