@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-@@NONCE@@'; script-src 'nonce-@@NONCE@@'; base-uri 'none'; form-action 'none'">
+<title>OpenDevHarness · 运行记录</title>
+<style nonce="@@NONCE@@">
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#1b2827;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#142e2f;color:white}header div,main{width:min(1250px,94%);margin:auto}
+header div,.line,nav,.event,.metric{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header div{height:64px}header strong{font:600 18px ui-monospace,Consolas,monospace;letter-spacing:-.6px}header strong:before{content:"◩";color:#acf0b2;margin-right:10px}
+header span{font-size:12px;color:#c5dfd5}h1{font-size:28px;letter-spacing:-1px;margin:30px 0 18px}
+h2{font-size:18px;margin:0}small,.muted{color:#647572;font-size:12px}button,input,select{font:inherit;color:inherit}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.metric,article,aside{background:white;border:1px solid #dce1da;border-radius:12px}
+.metric{padding:17px 20px;flex-wrap:wrap}.metric strong{font-size:25px;font-variant-numeric:tabular-nums}
+.metric span{color:#536360}.metric:nth-child(2) strong{color:#11664c}.metric:nth-child(3) strong{color:#9f411e}
+section{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(305px,1fr);gap:16px;margin:21px 0}
+article{overflow:hidden}aside{align-self:start;padding:23px;overflow-wrap:anywhere}
+nav{padding:17px;flex-wrap:wrap;justify-content:flex-start}
+input,select{background:#fff;border:1px solid #cfd8d4;padding:8px 11px;border-radius:7px}
+input{flex:1;min-width:140px}button{border:0;background:none;cursor:pointer}
+.table{max-height:590px;overflow:auto}.row{display:grid;grid-template-columns:1.05fr 1.3fr .75fr 1fr;gap:8px;text-align:left;align-items:center;width:100%;padding:14px 17px;border-top:1px solid #ebeeeb}
+.row.head{color:#677671;background:#f8faf7;font-size:12px;position:sticky;top:0}
+button.row:hover{background:#f3f8f4}button.row[aria-pressed=true]{background:#e4f3ed;box-shadow:inset 3px 0 #138061}
+code{font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.pill{font-size:12px;font-weight:600;border-radius:5px;padding:4px 8px;justify-self:start;white-space:nowrap}
+.good{color:#056040;background:#e1f5eb}.warn{color:#943815;background:#fcebdd}.info{color:#305674;background:#eaf1f8}
+.bad{color:#9c2d3e;background:#fbe5e7}
+.event{padding:13px 0;border-bottom:1px solid #e9ede9}.event small{margin-left:auto}
+.event:before{content:"";width:8px;height:8px;flex:none;border:2px solid #81968f;border-radius:50%}
+.event span:first-child{margin-right:auto}aside h3{font-size:13px;color:#54665f;margin:22px 0 4px}
+aside p{margin:8px 0}.empty{padding:35px;color:#647572;text-align:center}
+footer{padding:0 0 30px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #168162;outline-offset:-2px}
+@media(max-width:890px){section{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr}.table{max-height:360px}}
+@media(max-width:530px){.row{grid-template-columns:1fr 1fr;gap:5px;padding:11px}.head{display:none}header span{font-size:10px}.metric{padding:12px}.metric strong{font-size:20px}h1{font-size:23px}.line{flex-wrap:wrap}nav{gap:7px}input{width:100%;flex:auto}aside{padding:16px}}
+</style>
+<header><div><strong>OpenDevHarness</strong><span>本地快照　/　只读</span></div></header>
+<main>
+<div class="line"><h1>运行记录</h1><small id="stamp"></small></div>
+<div id="metrics"></div>
+<section>
+<article>
+<nav>
+<input id="query" type="search" aria-label="搜索记录" placeholder="任务编号、执行器或状态">
+<select id="kind" aria-label="记录类型"><option value="">全部类型</option></select>
+<select id="state" aria-label="记录状态"><option value="">全部状态</option></select>
+</nav>
+<div class="table">
+<div class="row head"><span>任务编号</span><span>类型与来源</span><span>更新时间</span><span>结果</span></div>
+<div id="list"></div>
+</div>
+</article>
+<aside id="detail" aria-live="polite"></aside>
+</section>
+<footer class="muted" id="foot"></footer>
+</main>
+<script nonce="@@NONCE@@">
+'use strict';
+const data=@@DATA@@;
+const byId=id=>document.getElementById(id);
+const labels={PASS:"通过",BLOCKED:"拦截",ERROR:"错误",REVIEW:"待确认",LOCAL_PASS:"本地通过",CONFIRMED:"已确认",AUTHORIZED:"曾签发",RUNNING:"运行中",GENERATING:"生成中",CHECKING:"验收中",COMPLETE:"已完成",INCOMPLETE:"未完成",UNKNOWN:"未知"};
+const steps={review:"审核",module_tests:"模块验收",project_tests:"项目测试",project_syntax:"语法检查",image:"镜像检查",dependencies:"依赖扫描",secrets:"密钥扫描",sonarqube:"代码质量",registration:"注册探针",script:"模拟表单",browser:"浏览器",merge:"合并",recheck:"复验",build:"构建",start:"启动",health:"健康检查",assets:"页面与契约",e2e:"端到端测试",target:"目标版本"};
+Object.assign(steps,{fixture:"准备临时仓库",gate:"本地门禁",preview:"合并请求预览",delivery:"交付复验",audit:"审批核验",container:"容器验收"});
+const fmt=n=>n===null?"未记录":n.toLocaleString("zh-CN");
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function pill(s){return el("span",labels[s]||s,"pill "+(["PASS","LOCAL_PASS","COMPLETE"].includes(s)?"good":s==="ERROR"?"bad":s==="BLOCKED"?"warn":"info"))}
+function line(...items){const d=el("div",undefined,"line");d.append(...items);return d}
+function show(r,b){
+  for(const row of byId("list").children)row.setAttribute("aria-pressed",String(row===b));
+  const box=byId("detail");box.replaceChildren();
+  if(!r){box.append(el("p","暂无匹配记录","empty"));return}
+  box.append(line(el("h2",r.kind+"详情"),pill(r.status)),el("p",r.note,"muted"),el("code",r.id),el("p",r.time.replace("T"," "),"muted"));
+  if(r.kind==="开发")box.append(line(el("span",r.elapsed===null?"耗时未记录":fmt(r.elapsed)+" 秒"),el("span","Tokens "+fmt(r.tokens))));
+  if(r.events.length)box.append(el("h3","执行过程"));
+  for(const [name,s,sec] of r.events){
+    const d=el("div",undefined,"event");
+    d.append(el("span",steps[name]||name),el("small",sec===null?"":fmt(sec)+" 秒"),pill(s));box.append(d);
+  }
+  if(r.changes.length)box.append(el("h3","文件变化"));
+  for(const [op,name] of r.changes)box.append(line(el("code",name),el("p",op)));
+  if(!r.events.length&&!r.changes.length)box.append(el("p","没有可展示的步骤","muted"));
+}
+function draw(){
+  const q=byId("query").value.trim().toLowerCase(), k=byId("kind").value,s=byId("state").value;
+  const rows=data.rows.filter(r=>(!k||r.kind===k)&&(!s||r.status===s)&&[r.id,r.note,r.status,labels[r.status]].join(" ").toLowerCase().includes(q));
+  const dev=rows.filter(r=>r.kind==="开发"), metrics=byId("metrics"),list=byId("list");
+  metrics.replaceChildren();list.replaceChildren();
+  for(const [label,value] of [["匹配记录",rows.length],["开发通过",dev.filter(r=>r.status==="PASS").length],["拦截或错误",rows.filter(r=>["BLOCKED","ERROR"].includes(r.status)).length],["待确认",rows.filter(r=>r.status==="REVIEW").length]]){
+    const d=el("div",undefined,"metric");d.append(el("span",label),el("strong",fmt(value)));metrics.append(d)
+  }
+  for(const r of rows){
+    const b=el("button",undefined,"row"), source=el("div");
+    source.append(el("div",r.kind),el("small",r.note));
+    b.append(el("code",r.id.slice(0,10)),source,el("small",r.time.slice(5,16).replace("T"," ")),pill(r.status));
+    b.onclick=()=>show(r,b);list.append(b)
+  }
+  show(rows[0],list.firstElementChild);
+  if(!rows.length)list.append(el("div","没有找到记录，请调整筛选条件。","empty"));
+}
+for(const [id,key] of [["kind","kind"],["state","status"]]){
+  for(const v of new Set(data.rows.map(r=>r[key]))){const o=el("option",labels[v]||v);o.value=v;byId(id).append(o)}
+  byId(id).onchange=draw
+}
+byId("query").oninput=draw;
+byId("stamp").textContent="生成于 "+data.generated+" · 按文件修改时间排序";
+byId("foot").textContent="跳过 "+data.excluded+" 份异常报告，另有 "+data.omitted+" 份较早记录未显示。历史结果仅供复盘，不能用作发布授权。";
+draw();
+</script>
+</html>

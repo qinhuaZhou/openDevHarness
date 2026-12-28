@@ -1,0 +1,17 @@
+image: python:3.12
+test:
+  script:
+    - git --version
+    - python -m unittest -v
+    - python -m harness demo
+    - python -m harness.delivery
+    - python -m harness.benchmark
+    - python -m harness.console
+  artifacts:
+    when: always
+    paths:
+      - runs/*/report.json
+      - runs/*/delivery.json
+      - runs/*/blind.json
+      - runs/console.html
+    expire_in: 7 days

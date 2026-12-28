@@ -1,0 +1,9 @@
+{
+  "title": "注册二手交易账号",
+  "path": "/register",
+  "fields": [
+    {"name": "phone", "type": "tel", "label": "手机号"},
+    {"name": "verified", "type": "checkbox", "label": "模拟手机号已验证"}
+  ],
+  "submit": "注册账号"
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'nonce-$nonce';base-uri 'none';form-action 'none'">
+<title>$title · 审核单</title>
+<style nonce="$nonce">
+*{box-sizing:border-box}body{background:#f5f6f2;margin:0;color:#1b2e2d;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#123433;color:#fff;padding:20px 0 42px}
+main,header>div{width:min(1100px,92%);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+strong,code,dd,pre{font-family:ui-monospace,Consolas,monospace}
+strong{color:#b4efd0;letter-spacing:-.5px}h1{font-size:clamp(24px,4vw,34px);line-height:1.35;margin:34px 0 8px}
+h1,p,summary,dd,li,td{overflow-wrap:anywhere}nav span{border:1px solid #8ec8b0;border-radius:20px;font-size:13px;padding:3px 13px}
+header p{margin:0;color:#bdd6cf;font-size:13px}
+main{margin-top:-22px}section,article{border-radius:12px;border:1px solid #dce3dc;padding:22px;background:#fff;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:14px;margin:16px 0 4px}
+dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:9px}dt{color:#536967}dd{margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid #e9eeeb;padding:7px 6px}th{background:#f3f7f5}
+li code{display:block;color:#19634d;font-size:13px;margin-bottom:13px}ol{padding-left:22px}
+summary{cursor:pointer;padding:13px 6px;font-weight:500}details{border-top:1px solid #e0e8e4}
+summary:hover{background:#f1f8f4}b{margin-left:10px;font-size:13px;padding:3px 5px;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9f8;padding:12px;font-size:13px;line-height:1.65;max-height:60vh;overflow:auto;tab-size:4}
+pre span{display:block;unicode-bidi:isolate;direction:ltr;min-height:1.65em}.plus{background:#e0f5e9;color:#095131}.minus{background:#ffe9e5;color:#8c2e22}.hunk{color:#1d5a85;background:#e4eff9}
+footer{font-size:13px;color:#5f706b;padding:0 0 30px}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:0}section,article{padding:16px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:8px}}
+</style>
+<header><div><nav><strong>◩ OpenDevHarness</strong><span>$state</span></nav>
+<h1>$title</h1><p>注册需求审核单　·　POST /register　·　$count 个变更文件</p></div></header>
+<main>
+<section><dl>$facts</dl></section>
+<div class="grid">
+<article><h2>背景与表单</h2><p>$background</p>
+<table><thead><tr><th>文案</th><th>字段</th><th>类型</th></tr></thead><tbody>$inputs</tbody></table>
+<h3>提交按钮</h3>$button</article>
+<article><h2>验收标准</h2><ol>$checks</ol></article>
+</div>
+<section><h2>需求与接口</h2>
+<details><summary>原始需求</summary><pre>$original</pre></details>
+<details><summary>后端实现要求</summary><pre>$requirement</pre></details>
+<details><summary>OpenAPI 契约</summary><pre>$contract</pre></details></section>
+<section><h2>逐文件变更</h2><p>差异中的隐藏格式字符按 Unicode 编号显示。</p>$diff</section>
+<footer>本页包含源码，请在本地保管。展开文件查看差异。确认前重新核对当前版本与完整审核摘要。此快照不执行候选代码，也不会提交审批。</footer>
+</main></html>

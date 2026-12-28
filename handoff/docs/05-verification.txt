@@ -1,0 +1,50 @@
+3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+python -m unittest -v [exit 0]
+test_budget (tests.test_flow.Flow.test_budget) ... Run: runs/536382e13c91
+Round 0: BLOCKED
+ok
+test_feedback (tests.test_flow.Flow.test_feedback) ... Report: /tmp/tmpk532jl5y/runs/536382e13c91/report.json
+Run: runs/accd9565602f
+Round 0: BLOCKED
+Round 1: PASS
+ok
+test_no_tests (tests.test_flow.Flow.test_no_tests) ... ok
+test_repair_and_git (tests.test_flow.Flow.test_repair_and_git) ... Report: /tmp/tmp3s78zr6r/runs/accd9565602f/report.json
+Run: runs/2c9cc38d5502
+Round 0: BLOCKED
+Round 1: PASS
+To /tmp/tmp0zetyv7e/remote.git
+ * [new branch]      HEAD -> candidate/801742b8cda92d6e
+ok
+test_smells (tests.test_flow.Flow.test_smells) ... ok
+test_tamper (tests.test_flow.Flow.test_tamper) ... Report: /tmp/tmp0zetyv7e/runs/2c9cc38d5502/report.json
+Run: runs/1bea39222ede
+Round 0: BLOCKED
+Round 1: PASS
+ok
+test_foreign_directory (tests.test_launch.Launch.test_foreign_directory) ... Run: runs/d01fdf50a5a5
+Round 0: BLOCKED
+Round 1: PASS
+Report: /tmp/tmpnu2jcb78/0/runs/d01fdf50a5a5/report.json
+Run: runs/a2ee9376c731
+Round 0: BLOCKED
+Round 1: PASS
+Report: /tmp/tmpnu2jcb78/1/runs/a2ee9376c731/report.json
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.090s
+
+OK
+Report: /tmp/tmpc8lsesv7/runs/1bea39222ede/report.json
+
+python -m harness demo --repairs 0 [exit 1]
+Run: runs/6ddee5833ee8
+Round 0: BLOCKED
+Report: <temp>/runs/6ddee5833ee8/report.json
+
+python openDevHarness-0.1.1.zip demo [exit 0]
+Run: runs/7dfc86899a4f
+Round 0: BLOCKED
+Round 1: PASS
+Report: <temp>/runs/7dfc86899a4f/report.json
